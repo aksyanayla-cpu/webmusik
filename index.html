@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoodRoom — Beranda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <script src="js/auth.js"></script>
+  <div class="shell">
+
+    <!-- Top bar (mobile/tablet) -->
+    <header class="d-lg-none d-flex align-items-center justify-content-between p-3 mr-topbar">
+      <button class="btn btn-mr" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Buka menu"><i
+          class="bi bi-list fs-4"></i></button>
+      <span class="fw-bold fs-5"><i class="bi bi-music-note-beamed text-pink"></i> MoodRoom</span>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-pink btn-sm rounded-pill px-3 guest-login-btn" href="login.html">Masuk</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="offcanvas-lg offcanvas-start mr-sidebar" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header d-lg-none"><button class="btn-close btn-close-white ms-auto"
+            data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
+        <div class="offcanvas-body d-flex flex-column">
+          <div class="side-head mb-2">
+            <div class="logo"><i class="bi bi-music-note-beamed text-pink"></i><span class="lbl"> MoodRoom</span></div>
+            <button class="side-toggle d-none d-lg-grid" id="sideToggle" aria-label="Ciutkan sidebar"
+              aria-expanded="true"><i class="bi bi-chevron-double-left"></i></button>
+          </div>
+          <h6 class="side-title">Menu utama</h6>
+          <nav class="d-grid gap-2 mb-4" id="mainNav">
+            <a href="index.html" class="side-item active"><i class="bi bi-house"></i><span class="lbl">Home</span></a>
+            <a href="playlist.html" class="side-item"><i class="bi bi-compass"></i><span class="lbl">Jelajah
+                Playlist</span></a>
+            <a href="sirkel.html" class="side-item"><i class="bi bi-people"></i><span class="lbl">Sirkel</span></a>
+          </nav>
+          <h6 class="side-title">Koleksi Pribadi</h6>
+          <div class="d-grid gap-3 mb-4">
+            <a href="lagu_disukai.html" class="side-item"><i class="bi bi-heart"></i><span class="lbl">Lagu
+                disukai</span></a>
+            <a href="#" class="side-item" id="openMoodCardModal"><i class="bi bi-suit-heart-fill text-pink"></i><span
+                class="lbl">MoodCard Saya</span></a>
+          </div>
+          <div class="d-flex justify-content-between align-items-center pl-head">
+            <h6 class="side-title mb-0">Playlistku</h6>
+            <button class="btn p-0 text-white-50 fs-4" id="addPlaylist" aria-label="Tambah playlist"><i
+                class="bi bi-plus-circle-fill" style="color:#6c4fe0"></i></button>
+          </div>
+          <div class="d-grid gap-2 my-2 pl-wrap" id="playlists">
+            <a href="playlist.html" class="side-item plain"><i class="bi bi-music-note-list"></i><span class="lbl">Rock
+                n Roll</span></a>
+            <a href="playlist.html" class="side-item plain"><i class="bi bi-music-note-list"></i><span
+                class="lbl">Dangdut</span></a>
+          </div>
+          <div class="mt-auto pt-3">
+            <div class="plan-badge mb-3" role="status"><i class="bi bi-person-badge"></i><span class="lbl">Akun
+                Gratis</span></div>
+            <div class="premium"><i class="bi bi-star-fill premium-ico"></i>
+              <div class="fw-semibold small pt"><i class="bi bi-star-fill me-1"></i>MoodRoom Premium</div>
+              <p class="mb-2 mt-1" style="font-size:.7rem">Nikmati audio kualitas HD tanpa iklan terputus.</p>
+              <a class="btn btn-light btn-sm w-100 rounded-pill py-0" id="upgradeBtn" href="premium-new.html"
+                style="font-size:.75rem">Upgrade Sekarang</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="mr-main">
+        <div class="search-box mb-4">
+          <i class="bi bi-search text-white-50"></i>
+          <input id="searchInput" type="search" class="form-control"
+            placeholder="Cari Lagu, Artis, MoodCard, atau Profil User" aria-label="Cari">
+          <div class="dropdown">
+            <button class="btn btn-sm text-white dropdown-toggle fw-semibold" data-bs-toggle="dropdown">Filter</button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" id="filterMenu">
+              <li><a class="dropdown-item active" href="#" data-f="all">Semua</a></li>
+              <li><a class="dropdown-item" href="#" data-f="card">MoodCard</a></li>
+              <li><a class="dropdown-item" href="#" data-f="song">Lagu</a></li>
+              <li><a class="dropdown-item" href="#" data-f="album">Album</a></li>
+            </ul>
+          </div>
+        </div>
+
+
+        <section class="hero mb-5 hero-mood-0" id="heroSection">
+          <div class="hero-orbs">
+            <span class="hero-orb hero-orb-1"></span>
+            <span class="hero-orb hero-orb-2"></span>
+          </div>
+          <div class="hero-content">
+            <h1 class="fs-2 fw-bold" id="heroGreeting">Hi, Kawan</h1>
+            <p class="fs-5 mb-3" id="moodQ">Apa yang lagi kamu rasain saat ini?</p>
+            <input type="range" class="form-range mood-range" id="moodRange" min="0" max="3" step="1" value="0"
+              aria-label="Pilih mood">
+            <div class="mood-labels fw-semibold fs-6" id="moodLabels">
+              <button data-i="0" class="on">Galau 🥺</button><button data-i="1">Santai ☕</button><button
+                data-i="2">Fokus
+                🎧</button><button data-i="3">Semangat 🔥</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="secCard" class="mb-5">
+          <h2 class="sec-title">MoodCard</h2>
+          <div class="row g-3" id="cardList"></div>
+        </section>
+
+        <section id="secSong" class="mb-5">
+          <div class="d-flex justify-content-between align-items-end mb-3">
+            <h2 class="sec-title mb-0">Trending Vibes &amp; Lagu Populer</h2><a href="lagu_populer.html"
+              id="seeAllSongs" class="text-white text-decoration-none">Lihat Semua</a>
+          </div>
+          <div class="row g-2 g-md-3" id="songList"></div>
+        </section>
+
+        <section id="secAlbum" class="mb-3">
+          <div class="d-flex justify-content-between align-items-end mb-3">
+            <h2 class="sec-title mb-0">TRENDING ALBUM (Populer Minggu Ini)</h2><a href="#"
+              class="text-white text-decoration-none">Lihat Semua</a>
+          </div>
+          <div class="row g-3" id="albumList"></div>
+        </section>
+        <p class="text-center text-white-50 d-none" id="noResult">Tidak ada hasil ditemukan.</p>
+      </main>
+
+      <!-- RIGHT -->
+      <aside class="mr-right">
+        <div class="d-none d-lg-flex align-items-center justify-content-end gap-3 mb-4 top-actions">
+          <a class="btn btn-outline-light rounded-pill px-4" href="register.html">Daftar</a>
+          <a class="btn btn-pink rounded-pill px-4" href="login.html">Masuk</a>
+        </div>
+
+        <h2 class="sec-title side-h">STATUS VIBE TEMAN</h2>
+        <div class="panel p-3 mb-4">
+          <div class="d-grid gap-2" id="friendList"></div>
+        </div>
+
+        <h2 class="sec-title side-h">SIRKEL KITA</h2>
+        <div class="panel p-3 mb-4">
+          <span class="badge live mb-3"><i class="bi bi-circle-fill text-danger me-1" style="font-size:.5rem"></i>LIVE
+            NOW</span>
+          <div class="d-flex gap-2 align-items-start">
+            <span class="ico-box"><i class="bi bi-broadcast"></i></span>
+            <div>
+              <div class="fs-6 fw-bold lh-1">Nongkrong bareng hapis</div><small>Host: @hapisganteng <i
+                  class="bi bi-star-fill text-pink"></i></small>
+            </div>
+          </div>
+          <div class="small mt-1 mb-3"><i class="bi bi-people-fill me-1"></i><span id="listeners">42</span> Pendengar
+            <span class="mx-2 opacity-50">|</span><i class="bi bi-music-note-beamed me-1"></i>Peradaban - Feast
+          </div>
+          <button class="btn btn-pink w-100 rounded-pill fw-semibold" id="joinBtn"><i class="bi bi-play-fill"></i>
+            Gabung Nongkrong</button>
+        </div>
+
+        <h2 class="sec-title side-h">SIRKEL SENDIRI</h2>
+        <div class="panel p-3 mb-4">
+          <div class="fs-6 fw-bold"><i class="bi bi-unlock text-pink me-1"></i>ROOM PRIVATE KAMU</div>
+          <div class="small mt-2"><b>Kode: #Kamar_Hapis</b> (4 Member)</div>
+          <div class="small mt-2 mb-3"><b>Queue:</b> Peradaban - Fest</div>
+          <div class="d-flex gap-3">
+            <button class="btn btn-pink flex-fill btn-sm rounded-0" id="enterRoomBtn"><i class="bi bi-play-fill"></i>
+              Masuk Room</button>
+            <button class="btn btn-outline-pink flex-fill btn-sm rounded-0" id="shareBtn"><i class="bi bi-share"></i>
+              Bagikan</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- PLAYER -->
+    <footer class="player">
+      <div class="progress-line">
+        <span id="progBar"></span>
+        <div class="scrub-tooltip" id="scrubTip">0:00</div>
+      </div>
+      <div class="player-in">
+        <div class="p-left">
+          <span class="cover sm"></span>
+          <div class="p-info">
+            <div class="p-title" id="nowTitle">Evaluasi - Hindia</div>
+            <div class="p-time" id="timeNow">0:00 / 3:31</div>
+          </div>
+          <div class="player-viz d-none d-md-flex" title="Visualizer Spectrum">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <i class="bi bi-chevron-up p-exp d-lg-none" aria-hidden="true"></i>
+        </div>
+        <div class="p-ctrl">
+          <button class="pbtn d-none d-sm-block" id="shuffleBtn" aria-label="Acak"><i
+              class="bi bi-shuffle"></i></button>
+          <button class="pbtn" id="prevBtn" aria-label="Sebelumnya"><i class="bi bi-skip-start-fill"></i></button>
+          <button class="pbtn play-main" id="playBtn" aria-label="Putar/Jeda"><i class="bi bi-pause-fill"></i></button>
+          <button class="pbtn" id="nextBtn" aria-label="Berikutnya"><i class="bi bi-skip-end-fill"></i></button>
+          <button class="pbtn d-none d-sm-block" id="repeatBtn" aria-label="Ulangi"><i
+              class="bi bi-repeat"></i></button>
+        </div>
+        <div class="p-right d-none d-lg-flex">
+          <button class="pbtn fs-5" id="muteBtn" aria-label="Bisukan"><i class="bi bi-volume-up-fill"></i></button>
+          <div class="vol" id="vol" aria-label="Volume"></div>
+          <span class="vsep d-none d-xl-block"></span>
+          <div class="d-none d-xl-flex gap-2 fs-5"><button class="pbtn" data-react="😊" aria-label="Emoji"><i
+                class="bi bi-emoji-smile"></i></button><button class="pbtn text-pink" id="loveBtn" aria-label="Suka"><i
+                class="bi bi-heart-fill"></i></button><button class="pbtn" data-react="🔥" aria-label="Api"><i
+                class="bi bi-fire"></i></button></div>
+          <span class="vsep d-none d-xl-block"></span>
+          <button class="pbtn fs-5" data-react="chat" aria-label="Chat"><i class="bi bi-chat-dots-fill"></i></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- Panel pemutar (mobile/tablet) -->
+  <div class="offcanvas offcanvas-bottom player-sheet" tabindex="-1" id="playerSheet" aria-label="Pemutar musik">
+    <div class="offcanvas-body">
+      <div class="sheet-grab"></div>
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="cover sm"></span>
+        <div class="min-w-0 flex-grow-1">
+          <div class="fw-bold text-truncate" id="sheetTitle">Evaluasi - Hindia</div><small class="text-white-50">Sedang
+            diputar</small>
+        </div>
+        <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+      </div>
+      <div class="sheet-prog"><span id="progBarM"></span></div>
+      <div class="d-flex justify-content-between small text-white-50 mt-1 mb-3"><span
+          id="timeCur">0:00</span><span>3:31</span></div>
+      <div class="sheet-ctrl">
+        <button class="pbtn" id="sShuffle" data-proxy="#shuffleBtn" aria-label="Acak"><i
+            class="bi bi-shuffle"></i></button>
+        <button class="pbtn" data-proxy="#prevBtn" aria-label="Sebelumnya"><i
+            class="bi bi-skip-start-fill"></i></button>
+        <button class="pbtn play-main" id="sPlay" data-proxy="#playBtn" aria-label="Putar/Jeda"><i
+            class="bi bi-pause-fill"></i></button>
+        <button class="pbtn" data-proxy="#nextBtn" aria-label="Berikutnya"><i class="bi bi-skip-end-fill"></i></button>
+        <button class="pbtn" id="sRepeat" data-proxy="#repeatBtn" aria-label="Ulangi"><i
+            class="bi bi-repeat"></i></button>
+      </div>
+      <div class="d-flex align-items-center gap-3 my-4">
+        <button class="pbtn fs-4" id="sMute" data-proxy="#muteBtn" aria-label="Bisukan"><i
+            class="bi bi-volume-up-fill"></i></button>
+        <div class="vol flex-grow-1" aria-label="Volume"></div>
+      </div>
+      <div class="sheet-react">
+        <button class="pbtn" data-react="😊" aria-label="Emoji"><i class="bi bi-emoji-smile"></i></button>
+        <button class="pbtn" id="sLove" data-proxy="#loveBtn" aria-label="Suka"><i
+            class="bi bi-heart-fill"></i></button>
+        <button class="pbtn" data-react="🔥" aria-label="Api"><i class="bi bi-fire"></i></button>
+        <button class="pbtn" data-react="chat" aria-label="Chat"><i class="bi bi-chat-dots-fill"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed top-0 start-0 p-1" style="z-index:2000">
+    <div id="toast" class="toast mr-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body"><i class="bi bi-check-lg"></i><span id="toastMsg"></span></div>
+    </div>
+  </div>
+
+  <div class="modal fade song-detail-modal" id="songDetailModal" tabindex="-1" aria-labelledby="songDetailTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="song-detail-cover" id="songDetailCover">
+          <span class="song-detail-badge"><i class="bi bi-music-note-beamed"></i> NOW PLAYING</span>
+        </div>
+        <div class="song-detail-body">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div class="min-w-0">
+              <span class="song-detail-kicker">DETAIL LAGU</span>
+              <h2 id="songDetailTitle">Evaluasi</h2>
+              <p id="songDetailArtist">Hindia</p>
+            </div>
+            <button type="button" class="song-detail-close" data-bs-dismiss="modal" aria-label="Tutup">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+          <div class="song-detail-meta" id="songDetailMeta"><span><i class="bi bi-disc"></i> Menari Dengan
+              Bayangan</span><span><i class="bi bi-clock"></i> 3:31</span></div>
+          <div class="song-detail-progress"><span id="songDetailProgress"></span></div>
+          <div class="song-detail-actions">
+            <button type="button" class="btn btn-pink" id="songDetailPlay"><i class="bi bi-pause-fill"></i>
+              Putar</button>
+            <button type="button" class="song-detail-action" id="songDetailLike" aria-label="Sukai lagu"><i
+                class="bi bi-heart"></i></button>
+            <button type="button" class="song-detail-action" id="songDetailPlaylist" aria-label="Tambah ke playlist"><i
+                class="bi bi-plus-lg"></i></button>
+          </div>
+          <p class="song-detail-hint"><i class="bi bi-lightbulb"></i> Klik kartu lagu lain untuk melihat detail dan
+            mengganti lagu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="mc-backdrop d-none" id="mcBackdrop" role="dialog" aria-modal="true" aria-labelledby="mcModalTitle">
+    <div class="mc-modal">
+      <div class="mc-head">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-mr rounded-circle d-none" id="mcBackBtn" aria-label="Kembali">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <h2 id="mcModalTitle">Pilih Lagu Untuk MoodCard</h2>
+        </div>
+        <button class="mc-close" id="mcCloseBtn" aria-label="Tutup">&times;</button>
+      </div>
+
+      <!-- PILIH LAGU -->
+      <div class="mc-body" id="mcStep1">
+        <div class="mc-search">
+          <i class="bi bi-search text-white-50"></i>
+          <input type="search" id="mcSongSearch" placeholder="Cari Lagu, Artis, atau Judul">
+        </div>
+        <div class="mc-chips" id="mcGenreChips">
+          <button type="button" class="mc-chip active" data-genre="Semua">Semua</button>
+          <button type="button" class="mc-chip" data-genre="Pop">Pop</button>
+          <button type="button" class="mc-chip" data-genre="Indie">Indie</button>
+          <button type="button" class="mc-chip" data-genre="Rock">Rock</button>
+          <button type="button" class="mc-chip" data-genre="R&B">R&amp;B</button>
+        </div>
+        <div class="mc-song-list" id="mcSongList"></div>
+      </div>
+      <!-- PENGATURAN MOODCARD -->
+      <div class="mc-body d-none" id="mcStep2">
+        <div class="mc-banner-editor">
+          <label class="mc-art-box" title="Ganti Gambar Sampul">
+            <img id="mcCoverPreview" src="img/covers/santai_coffee.jpg" alt="Sampul MoodCard">
+            <span class="mc-art-add"><i class="bi bi-plus-lg"></i></span>
+            <input type="file" id="mcCoverInput" accept="image/*" class="d-none">
+          </label>
+
+          <div class="mc-live-canvas" id="mcBannerTextArea" style="text-align: left;">
+            <div>
+              <input type="text" class="mc-title-input" id="mcTitleInput" value="Kita yang Dulu" maxlength="40"
+                placeholder="Judul MoodCard...">
+              <div class="small text-white-50 mt-1" id="mcLiveNote">Waktu ternyata cepat banget yaa..</div>
+            </div>
+            <div class="my-2 fw-bold fs-6" id="mcLiveLyric">
+              “Tentang kita yang pernah tertawa, sebelum waktu membawa kita ke jalan masing-masing”
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+              <span class="small fw-semibold" id="mcLiveSong">Ribuan Memori — Lomba Sihir</span>
+              <span class="mc-mood-tag mb-0" id="mcLiveMoodBadge">🎵 Mood: Galau</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="mc-editor-card">
+              <div class="fw-semibold small mb-2">Kutipan Lirik</div>
+              <textarea class="mc-textarea" id="mcLyricInput" rows="2"
+                maxlength="100">Tentang kita yang pernah tertawa, sebelum waktu membawa kita ke jalan masing-masing</textarea>
+              <div class="mc-song-pill-select">
+                <span class="cover xs rounded-1" id="mcActiveSongThumb"></span>
+                <select id="mcFeaturedSongSelect" aria-label="Pilih lagu kutipan"></select>
+                <small class="text-white-50 flex-none"><span id="mcLyricCount">80</span>/100</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mc-editor-card">
+              <div class="fw-semibold small mb-2">Catatan Kurator</div>
+              <textarea class="mc-textarea" id="mcNoteInput" rows="3"
+                maxlength="100">Waktu ternyata cepat banget yaa..</textarea>
+              <div class="text-end small text-white-50 mt-1"><span id="mcNoteCount">33</span>/100</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="mc-editor-card">
+              <div class="fw-semibold small mb-2">Pengaturan Teks</div>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                  <div class="text-white-50" style="font-size:.72rem">Font</div>
+                  <select class="form-select form-select-sm bg-dark text-white border-secondary mt-1" id="mcFontSelect">
+                    <option value="Montserrat" selected>Montserrat</option>
+                    <option value="Georgia">Playfair / Serif</option>
+                    <option value="Courier New">Monospace</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="text-white-50" style="font-size:.72rem">Posisi Teks</div>
+                  <div class="d-flex gap-1 mt-1" id="mcAlignGroup">
+                    <button type="button" class="mc-align-btn active" data-align="left"><i
+                        class="bi bi-text-left"></i></button>
+                    <button type="button" class="mc-align-btn" data-align="center"><i
+                        class="bi bi-text-center"></i></button>
+                    <button type="button" class="mc-align-btn" data-align="right"><i
+                        class="bi bi-text-right"></i></button>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-white-50" style="font-size:.72rem">Warna Teks</div>
+                  <div class="d-flex gap-2 mt-2" id="mcColorGroup">
+                    <span class="mc-swatch active" data-color="#ffffff" data-cname="Putih"
+                      style="background:#ffffff"></span>
+                    <span class="mc-swatch" data-color="#1c0b30" data-cname="Ungu Gelap"
+                      style="background:#1c0b30"></span>
+                    <span class="mc-swatch" data-color="#f7b2d9" data-cname="Pink Pastel"
+                      style="background:#f7b2d9"></span>
+                    <span class="mc-swatch" data-color="#a5f3fc" data-cname="Biru Muda"
+                      style="background:#a5f3fc"></span>
+                    <span class="mc-swatch" data-color="#fde047" data-cname="Kuning" style="background:#fde047"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mc-editor-card justify-content-center">
+              <div class="fw-semibold small mb-2">Pilih Mood</div>
+              <input type="range" class="form-range mood-range" id="mcMoodRange" min="0" max="3" step="1" value="0">
+              <div class="mood-labels fw-semibold small" id="mcMoodLabels">
+                <button type="button" class="on" data-mi="0">Galau 🥺</button>
+                <button type="button" data-mi="1">Santai ☕</button>
+                <button type="button" data-mi="2">Fokus 🎧</button>
+                <button type="button" data-mi="3">Semangat 🔥</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREVIEW MOODCARD -->
+      <div class="mc-body d-none" id="mcStep3">
+        <div class="mc-preview-grid">
+          <div class="mc-card-preview" id="mcFinalCard">
+            <div class="mc-card-preview-bg" id="mcFinalBg"></div>
+            <span class="mc-mood-tag" id="mcPrevMood">Mood: Galau 🥺</span>
+            <div class="small text-white-50">Kutipan Lirik</div>
+            <blockquote class="fw-bold my-2" id="mcPrevLyric" style="font-size:1.15rem">
+              "Tentang kita yang pernah tertawa, sebelum waktu membawa kita ke jalan masing-masing"
+            </blockquote>
+            <div class="d-flex align-items-center gap-2 my-2">
+              <span class="cover xs rounded-1" id="mcPrevSongCov"></span>
+              <div class="lh-sm">
+                <div class="fw-bold small" id="mcPrevSongTitle">Ribuan Memori</div>
+                <div class="text-white-50" style="font-size:.75rem" id="mcPrevSongArtist">Lomba Sihir</div>
+              </div>
+            </div>
+            <div class="small text-white-50 mt-2">Catatan Kurator</div>
+            <div class="small mb-3" id="mcPrevNote">Waktu ternyata cepat banget yaa..</div>
+            <div class="d-flex align-items-center gap-2 small">
+              <span class="avatar" style="width:22px;height:22px"></span>
+              <span>Dibuat oleh: <b>@dimas</b></span>
+            </div>
+          </div>
+
+          <div class="mc-settings-panel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h3 class="fs-6 fw-bold mb-0">Pengaturan</h3>
+              <button type="button" class="ibtn" id="mcEditFromPrev"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="mc-setting-row">
+              <div>
+                <div class="fw-semibold">Lagu</div>
+                <small class="text-white-50"><span id="mcPrevSongCount">3</span> lagu dipilih</small>
+              </div>
+              <button type="button" class="btn btn-sm text-pink fw-semibold p-0" id="mcGotoStep1">Lihat</button>
+            </div>
+            <div class="mc-setting-row"><span>Mood</span><strong id="mcSetMood">Galau</strong></div>
+            <div class="mc-setting-row"><span>Posisi Teks</span><strong id="mcSetAlign">Kiri</strong></div>
+            <div class="mc-setting-row">
+              <span>Ukuran Font</span>
+              <select class="form-select form-select-sm bg-transparent text-white border-0 text-end w-auto fw-bold"
+                id="mcFontSizeSelect">
+                <option value="0.95rem" class="bg-dark">Kecil</option>
+                <option value="1.15rem" class="bg-dark" selected>Medium</option>
+                <option value="1.35rem" class="bg-dark">Besar</option>
+              </select>
+            </div>
+            <div class="mc-setting-row">
+              <span>Warna Teks</span>
+              <span class="d-flex align-items-center gap-2">
+                <span class="rounded-circle d-inline-block" id="mcSetColorDot"
+                  style="width:12px;height:12px;background:#fff"></span>
+                <strong id="mcSetColorName">Putih</strong>
+              </span>
+            </div>
+            <div class="mc-setting-row"><span>Font</span><strong id="mcSetFont">Montserrat</strong></div>
+            <div class="mc-setting-row">
+              <div class="min-w-0 pe-2">
+                <div class="fw-semibold">Kutipan Lirik</div>
+                <div class="text-white-50 text-truncate" style="font-size:.75rem" id="mcSetLyricShort">Tentang kita yang
+                  pernah tertawa...</div>
+              </div>
+              <button type="button" class="btn btn-sm text-pink fw-semibold p-0" id="mcGotoStep2">Edit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLEKSI MOODCARD SAYA -->
+      <div class="mc-body d-none" id="mcStepCollection">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="d-flex gap-2" id="mcColTabs">
+            <button type="button" class="mc-chip active" data-tab="published">Dipublikasikan</button>
+            <button type="button" class="mc-chip" data-tab="draft">Draft</button>
+          </div>
+          <button type="button" class="btn btn-pink btn-sm rounded-pill px-3 fw-semibold" id="mcNewBtn">
+            <i class="bi bi-plus-lg me-1"></i> Buat MoodCard Baru
+          </button>
+        </div>
+        <div class="d-grid gap-3" id="mcCollectionList"></div>
+      </div>
+
+      <!-- FOOTER MODAL -->
+      <div class="mc-foot" id="mcFooter">
+        <div class="fw-bold" id="mcSelectedCounter">3 Lagu Terpilih</div>
+        <div class="d-flex gap-2 ms-auto" id="mcFooterActions"></div>
+      </div>
+
+      <!-- HALAMAN KONFIRMASI -->
+      <div class="mc-confirm-overlay d-none" id="mcConfirmOverlay">
+        <div class="mc-confirm-box">
+          <div class="mc-check-circle"><i class="bi bi-check-lg"></i></div>
+          <h3 class="fs-5 fw-bold mb-2" id="mcConfirmTitle">MoodCard Berhasil diterbitkan!</h3>
+          <p class="small text-white-50 mb-4" id="mcConfirmDesc">
+            MoodCard kamu sudah terbit dan bisa dilihat di menu MoodCard Saya.
+          </p>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-pink rounded-pill py-2 fw-semibold" id="mcConfirmPrimaryBtn">Lihat
+              MoodCard</button>
+            <button type="button" class="btn btn-outline-light rounded-pill py-2 fw-semibold"
+              id="mcConfirmCloseBtn">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/song.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/collection.js"></script>
+  <script src="js/controller.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/moodcard-modal.js"></script>
+</body>
+
+</html>
